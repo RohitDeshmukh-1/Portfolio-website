@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useEffect, useMemo } from 'react';
-import { useFrame, useThree, extend } from '@react-three/fiber';
+import { useFrame, useThree, extend, type ThreeElements } from '@react-three/fiber';
 import { shaderMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 import { useAppStore } from '@/stores/useAppStore';
@@ -22,10 +22,10 @@ const BlackHoleMaterial = shaderMaterial(
 
 extend({ BlackHoleMaterial });
 
-// Augment JSX for R3F
+// Augment ThreeElements for R3F custom material
 declare module '@react-three/fiber' {
   interface ThreeElements {
-    blackHoleMaterial: JSX.IntrinsicElements['shaderMaterial'] & {
+    blackHoleMaterial: React.JSX.IntrinsicElements['shaderMaterial'] & {
       uTime?: number;
       uMouse?: THREE.Vector2;
       uResolution?: THREE.Vector2;

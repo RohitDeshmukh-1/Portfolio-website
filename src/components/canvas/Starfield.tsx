@@ -1,34 +1,9 @@
 'use client';
 
 import { useRef, useMemo } from 'react';
-import { useFrame, extend } from '@react-three/fiber';
-import { shaderMaterial } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useAppStore } from '@/stores/useAppStore';
-import vertexShader from '@/shaders/starfield/vertex.glsl';
-import fragmentShader from '@/shaders/starfield/fragment.glsl';
-
-const StarfieldMaterial = shaderMaterial(
-  {
-    uTime: 0,
-    uScrollProgress: 0,
-    uResolution: new THREE.Vector2(1, 1),
-  },
-  vertexShader,
-  fragmentShader
-);
-
-extend({ StarfieldMaterial });
-
-declare module '@react-three/fiber' {
-  interface ThreeElements {
-    starfieldMaterial: JSX.IntrinsicElements['shaderMaterial'] & {
-      uTime?: number;
-      uScrollProgress?: number;
-      uResolution?: THREE.Vector2;
-    };
-  }
-}
 
 /**
  * Procedural starfield component with parallax depth layers.
@@ -97,21 +72,15 @@ export default function Starfield() {
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          count={positions.length / 3}
-          array={positions}
-          itemSize={3}
+          args={[positions, 3]}
         />
         <bufferAttribute
           attach="attributes-color"
-          count={colors.length / 3}
-          array={colors}
-          itemSize={3}
+          args={[colors, 3]}
         />
         <bufferAttribute
           attach="attributes-size"
-          count={sizes.length}
-          array={sizes}
-          itemSize={1}
+          args={[sizes, 1]}
         />
       </bufferGeometry>
       <pointsMaterial

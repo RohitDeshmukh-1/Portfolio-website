@@ -16,7 +16,7 @@ const glitchCounts = { low: 1, medium: 2, high: 4 };
 
 export default function GlitchText({ text, intensity = 'low', className = '', as: Tag = 'span' }: GlitchTextProps) {
   const [displayText, setDisplayText] = useState(text);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const prefersReducedMotion = useRef(false);
 
   useEffect(() => {
@@ -55,6 +55,5 @@ export default function GlitchText({ text, intensity = 'low', className = '', as
     return () => clearTimeout(timeoutRef.current);
   }, [text, intensity]);
 
-  // @ts-expect-error dynamic tag
   return <Tag className={className}>{displayText}</Tag>;
 }

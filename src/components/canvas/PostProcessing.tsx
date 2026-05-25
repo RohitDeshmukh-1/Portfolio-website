@@ -22,7 +22,7 @@ export default function PostProcessing() {
         mipmapBlur
       />
       <Vignette eskil={false} offset={0.1} darkness={1.1} />
-      {quality !== 'medium' && <Noise opacity={0.04} />}
+      {quality !== 'medium' ? <Noise opacity={0.04} /> : <></>}
     </EffectComposer>
   );
 }

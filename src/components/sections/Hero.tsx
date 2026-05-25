@@ -98,7 +98,7 @@ function HudPanel({
     <motion.div
       initial={{ opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.8, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{ duration: 0.8, delay, ease: [0.25, 0.46, 0.45, 0.94] as const }}
       className={`absolute ${position} glass-panel hud-corner px-3 py-2 md:px-4 md:py-3 text-[10px] md:text-xs font-mono text-text-secondary hidden md:block`}
     >
       {children}
@@ -115,7 +115,7 @@ export default function Hero() {
     (i: number) => ({
       initial: { opacity: 0, y: 40 },
       animate: { opacity: 1, y: 0 },
-      transition: { duration: 0.8, delay: 0.3 + i * STAGGER, ease: [0.25, 0.46, 0.45, 0.94] },
+      transition: { duration: 0.8, delay: 0.3 + i * STAGGER, ease: [0.25, 0.46, 0.45, 0.94] as const },
     }),
     [],
   );

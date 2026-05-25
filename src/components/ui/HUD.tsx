@@ -20,11 +20,17 @@ const COORDINATES = [
 export default function HUD() {
   const activeSection = useAppStore((s) => s.activeSection);
   const scrollProgress = useAppStore((s) => s.scrollProgress);
-  const isIntroComplete = useAppStore((s) => s.isIntroComplete);
 
   const [missionTime, setMissionTime] = useState('00:00:00');
   const [systemBlink, setSystemBlink] = useState(true);
+  const [visible, setVisible] = useState(false);
   const startTime = useRef(Date.now());
+
+  // Show HUD after a brief delay
+  useEffect(() => {
+    const timer = setTimeout(() => setVisible(true), 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Mission timer
   useEffect(() => {
@@ -52,7 +58,7 @@ export default function HUD() {
 
   return (
     <AnimatePresence>
-      {isIntroComplete && (
+      {visible && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
